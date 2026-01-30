@@ -1,0 +1,31 @@
+﻿.chart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+  gap: 12px;
+  align-items: end;
+  min-height: 220px;
+}
+
+.barWrap {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  align-content: end;
+}
+
+.bar {
+  width: 100%;
+  min-height: 30px;
+  background: linear-gradient(180deg, #2d5b4c 0%, #8fc2a7 100%);
+  border-radius: 12px 12px 8px 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.empty {
+  color: var(--muted);
+}

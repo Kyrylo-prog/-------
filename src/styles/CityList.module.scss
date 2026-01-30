@@ -1,0 +1,12 @@
+﻿.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.empty {
+  padding: 24px;
+  background: var(--accent-light);
+  border-radius: 16px;
+  color: var(--text);
+}
