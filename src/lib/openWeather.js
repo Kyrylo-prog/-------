@@ -40,7 +40,22 @@ export const fetchHourlyForecast = async ({ lat, lon }) => {
   return response.json();
 };
 
-export const filterTodayHourly = (forecastList, now = new Date()) => {
-  const today = now.toISOString().slice(0, 10);
-  return forecastList.filter((item) => item.dt_txt?.startsWith(today));
+export const filterTodayHourly = (forecastList, timezoneOffsetSeconds = 0, now = new Date()) => {
+  const offsetMs = timezoneOffsetSeconds * 1000;
+  const localNow = new Date(now.getTime() + offsetMs);
+  const localDate = localNow.toISOString().slice(0, 10);
+
+  const byLocalDay = forecastList.filter((item) => {
+    if (!item.dt) return false;
+    const localItemDate = new Date(item.dt * 1000 + offsetMs).toISOString().slice(0, 10);
+    return localItemDate === localDate;
+  });
+
+  if (byLocalDay.length >= 3) {
+    return byLocalDay;
+  }
+
+  const remaining = forecastList.filter((item) => !byLocalDay.includes(item));
+  const needed = 3 - byLocalDay.length;
+  return [...byLocalDay, ...remaining.slice(0, Math.max(0, needed))];
 };

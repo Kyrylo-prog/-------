@@ -19,7 +19,7 @@ const CityPage = () => {
     setStatus('loading');
     fetchHourlyForecast(city.coord)
       .then((data) => {
-        setHourly(filterTodayHourly(data.list || []));
+        setHourly(filterTodayHourly(data.list || [], data.city?.timezone || 0));
         setStatus('success');
       })
       .catch(() => setStatus('error'));
